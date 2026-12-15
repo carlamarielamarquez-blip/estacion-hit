@@ -4,6 +4,21 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
   <title>ESTACIÓN HIT</title>
+
+  <!-- Metadatos para vista previa en Facebook, WhatsApp y redes sociales -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://estacionhit.vercel.app/"/>
+  <meta property="og:title" content="ESTACIÓN HIT"/>
+  <meta property="og:description" content="Escuchá ESTACIÓN HIT en vivo las 24 horas."/>
+  <meta property="og:image" content="https://i.imgur.com/3lmog5K.png"/>
+  <meta property="og:image:secure_url" content="https://i.imgur.com/3lmog5K.png"/>
+  <meta property="og:image:type" content="image/png"/>
+
+  <!-- Metadatos para X / Twitter y tarjetas grandes -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="ESTACIÓN HIT"/>
+  <meta name="twitter:description" content="Escuchá ESTACIÓN HIT en vivo las 24 horas."/>
+  <meta name="twitter:image" content="https://i.imgur.com/3lmog5K.png"/>
   
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="https://i.imgur.com/wcj78qI.png">
@@ -265,8 +280,8 @@
   <!-- Contenedor del Reproductor -->
   <div class="player-container">
     <div style="position: relative; width: 220px; height: 220px; margin: 30px auto 20px auto;">
-      <img alt="Carátula" id="cover-art" class="logo" style="display:none; z-index:10; position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 4px solid white;" src="https://i.imgur.com/xxA1vVY.png"/>
-      <img alt="ESTACIÓN HIT - Patquia" class="logo spinning" id="logo" style="display:block; z-index:10; position: relative;" src="https://i.imgur.com/wcj78qI.png"/>
+      <img alt="Carátula" id="cover-art" class="logo" style="display:none; z-index:10; position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 4px solid white;" src="https://i.imgur.com/wcj78qI.png"/>
+      <img alt="ESTACIÓN HIT" class="logo spinning" id="logo" style="display:block; z-index:10; position: relative;" src="https://i.imgur.com/wcj78qI.png"/>
     </div>
 
     <div class="info">
@@ -323,8 +338,6 @@
       }
     }
 
-    // Configura los controles multimedia del teléfono (pantalla bloqueada /
-    // panel de notificaciones) para que el usuario pueda controlar la radio.
     function configurarMediaSession() {
       if (!('mediaSession' in navigator)) return;
 
@@ -367,7 +380,6 @@
       songTitle.textContent = "Conectando...";
       playIcon.src = "https://img.icons8.com/ios-filled/50/ffffff/pause--v1.png";
 
-      // Conserva la URL de transmisión configurada en el reproductor.
       if (!audio.src || audio.src === "") {
         audio.src = streamUrl;
       }
@@ -395,7 +407,6 @@
       }
     }
 
-    // Mantiene sincronizado el estado aunque el sistema pause/reanude el audio.
     audio.addEventListener('play', () => {
       isPlaying = true;
       actualizarEstadoReproductor('playing');
