@@ -1,4 +1,4 @@
-const CACHE_NAME = "estacion-hit-v1";
+const CACHE_NAME = "estacion-hit-v2";
 const APP_SHELL = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", event => {
@@ -14,7 +14,7 @@ self.addEventListener("activate", event => {
     caches.keys()
       .then(keys => Promise.all(
         keys
-          .filter(key => key.startsWith("estacion-hit-") && key !== CACHE_NAME)
+          .filter(key => key !== CACHE_NAME)
           .map(key => caches.delete(key))
       ))
       .then(() => self.clients.claim())
@@ -62,23 +62,6 @@ self.addEventListener("fetch", event => {
         }
         return response;
       });
-    })
-  );
-});self.addEventListener("install", function(e) {
-  e.waitUntil(
-    caches.open("resplandor-cache").then(function(cache) {
-      return cache.addAll([
-        "./",
-        "./index.html"
-      ]);
-    })
-  );
-});
-
-self.addEventListener("fetch", function(e) {
-  e.respondWith(
-    caches.match(e.request).then(function(response) {
-      return response || fetch(e.request);
     })
   );
 });
